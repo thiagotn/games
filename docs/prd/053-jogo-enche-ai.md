@@ -1,7 +1,7 @@
 # PRD 053 — Enche Aí! (puzzle de ordenar sabores, PWA em games.thiagotn.com)
 
 - **Status:** ✅ No ar em `games.thiagotn.com` desde 2026-11-03
-- **Código:** [`games/`](../../games/) — estado corrente em [`games/CLAUDE.md`](../../games/CLAUDE.md)
+- **Código:** [`games/`](../../) — estado corrente em [`games/CLAUDE.md`](../../CLAUDE.md)
 - **Protótipo jogável + especificação visual:** [`docs/design/enche-ai/prototipo.html`](../design/enche-ai/prototipo.html) (HTML único, abre direto no navegador)
 - **Referência de stack:** Paciência (`/paciencia`, `$lib/paciencia/*`) e Tetris 3D (`/tetris`) do `football-frontend`
 

@@ -1,7 +1,7 @@
 # PRD 059 — Quebra-Cuca (quebra-cabeça infantil)
 
 - **Status:** ✅ Implementado (2026-11-20)
-- **Código:** [`games/src/lib/quebra-cuca/`](../../games/src/lib/quebra-cuca/) e [`games/src/routes/quebra-cuca/`](../../games/src/routes/quebra-cuca/) — estado corrente em [`games/CLAUDE.md`](../../games/CLAUDE.md)
+- **Código:** [`games/src/lib/quebra-cuca/`](../../src/lib/quebra-cuca/) e [`games/src/routes/quebra-cuca/`](../../src/routes/quebra-cuca/) — estado corrente em [`games/CLAUDE.md`](../../CLAUDE.md)
 - **Onde:** `games.thiagotn.com/quebra-cuca/`, mesma stack dos outros jogos
 - **Nome:** **Quebra-Cuca** (en *Puzzle Pals*, es *Rompecocos*)
 

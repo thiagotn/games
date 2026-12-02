@@ -10,8 +10,8 @@ testamos a casca: abas, os dois modos de controle, fim de partida, persistência
 e PWA. O que acontece dentro do canvas chega ao teste pelos `data-*` da arena
 (`data-ship-x`, `data-fired`, `data-started`).
 
-    cd games && npm run build && npx vite preview --port 4173
-    cd football-e2e && pytest tests/test_astronave.py
+    npm run build && npx vite preview --port 4173
+    pytest e2e/tests/test_astronave.py
 """
 
 import json

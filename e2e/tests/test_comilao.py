@@ -9,8 +9,8 @@ As regras (comer, susto, combo, morrer, virar de fase) são cobertas pelo vitest
 do engine; aqui testamos a casca: abas, entrada do jogador, partida salva, fim
 de partida, persistência e PWA. Teste E2E sobre canvas mede pixel, não regra.
 
-    cd games && npm run build && (cd build && python3 -m http.server 4173)
-    cd football-e2e && pytest tests/test_comilao.py
+    npm run build && (cd build && python3 -m http.server 4173)
+    pytest e2e/tests/test_comilao.py
 """
 
 import json

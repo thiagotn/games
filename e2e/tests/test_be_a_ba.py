@@ -6,8 +6,8 @@ palavras da família no IndexedDB. Cada desafio expõe a resposta em
 `data-answer` (palavra ou número) e o tipo em `data-mode`/`data-kind`, para o
 teste jogar rodadas inteiras sem depender do sorteio.
 
-    cd games && npm run build && npx vite preview --port 4173
-    cd football-e2e && pytest tests/test_be_a_ba.py
+    npm run build && npx vite preview --port 4173
+    pytest e2e/tests/test_be_a_ba.py
 """
 
 import json

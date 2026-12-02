@@ -1,8 +1,8 @@
 # PRD 058 — Bê-á-Bá (letras e números para crianças)
 
 - **Status:** 🚧 Fase 1 implementada (2026-11-15) · fases 2 e 3 propostas
-- **Código:** [`games/src/lib/be-a-ba/`](../../games/src/lib/be-a-ba/) e [`games/src/routes/be-a-ba/`](../../games/src/routes/be-a-ba/) — estado corrente em [`games/CLAUDE.md`](../../games/CLAUDE.md)
-- **Onde:** novo jogo no app `games/` → `games.thiagotn.com/be-a-ba/`, mesma stack dos outros (ver [`games/CLAUDE.md`](../../games/CLAUDE.md))
+- **Código:** [`games/src/lib/be-a-ba/`](../../src/lib/be-a-ba/) e [`games/src/routes/be-a-ba/`](../../src/routes/be-a-ba/) — estado corrente em [`games/CLAUDE.md`](../../CLAUDE.md)
+- **Onde:** novo jogo no app `games/` → `games.thiagotn.com/be-a-ba/`, mesma stack dos outros (ver [`games/CLAUDE.md`](../../CLAUDE.md))
 - **Nome provisório:** **Bê-á-Bá** (en *ABC 123*, es *Abecé*). Alternativas: "Letrinhas", "ABC da Turma"
 
 ## Problema / Objetivo

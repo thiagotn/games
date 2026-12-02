@@ -2,11 +2,11 @@
 E2E — Paciência (games.thiagotn.com, app `games/`).
 
 Portado de `test_games.py` quando o jogo morava no rachao.app (PRD 054). Roda
-em `GAMES_BASE_URL` (padrão: `vite preview` do `games/` em http://localhost:4173),
+em `GAMES_BASE_URL` (padrão: `vite preview` em http://localhost:4173),
 é 100% client-side e guarda tudo em `localStorage` (`games_paciencia`).
 
-    cd games && npm run build && npx vite preview --port 4173
-    cd football-e2e && pytest tests/test_paciencia.py
+    npm run build && npx vite preview --port 4173
+    pytest e2e/tests/test_paciencia.py
 """
 
 import json

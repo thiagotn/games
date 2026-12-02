@@ -9,8 +9,8 @@ As regras (gerar, deduzir, ganhar) são cobertas pelo vitest do engine; aqui
 testamos a casca: abas, entrada do jogador, partida retomada, fim de partida,
 persistência e PWA.
 
-    cd games && npm run build && npx vite preview --port 4173
-    cd football-e2e && pytest tests/test_sudoku.py
+    npm run build && npx vite preview --port 4173
+    pytest e2e/tests/test_sudoku.py
 """
 
 import json

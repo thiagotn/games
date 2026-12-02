@@ -1,7 +1,7 @@
 # PRD 055 — Cobrinha
 
 - **Status:** ✅ No ar em `games.thiagotn.com` desde 2026-11-03
-- **Código:** [`games/src/lib/cobrinha/`](../../games/src/lib/cobrinha/) e [`games/src/routes/cobrinha/`](../../games/src/routes/cobrinha/) — estado corrente em [`games/CLAUDE.md`](../../games/CLAUDE.md)
+- **Código:** [`games/src/lib/cobrinha/`](../../src/lib/cobrinha/) e [`games/src/routes/cobrinha/`](../../src/routes/cobrinha/) — estado corrente em [`games/CLAUDE.md`](../../CLAUDE.md)
 - **Antecessores:** [PRD 053](053-jogo-enche-ai.md) criou o app `games/`; [PRD 054](054-migracao-paciencia-tetris-games.md) generalizou a infra para N jogos
 
 ## Problema / Objetivo

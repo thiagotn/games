@@ -5,8 +5,8 @@ App separado do rachao.app: roda em `GAMES_BASE_URL` (padrão: `vite preview`
 do `games/` em http://localhost:4173). 100% client-side — estado em
 `localStorage` (`games_enche_ai`), fases geradas por seed e validadas por solver.
 
-    cd games && npm run build && npx vite preview --port 4173
-    cd football-e2e && pytest tests/test_enche_ai.py
+    npm run build && npx vite preview --port 4173
+    pytest e2e/tests/test_enche_ai.py
 """
 
 import json

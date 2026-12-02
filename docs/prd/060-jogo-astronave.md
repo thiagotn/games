@@ -1,7 +1,7 @@
 # PRD 060 — Astronave
 
 - **Status:** ✅ No ar em `games.thiagotn.com` desde 2026-11-27
-- **Código:** [`games/src/lib/astronave/`](../../games/src/lib/astronave/) e [`games/src/routes/astronave/`](../../games/src/routes/astronave/) — estado corrente em [`games/CLAUDE.md`](../../games/CLAUDE.md)
+- **Código:** [`games/src/lib/astronave/`](../../src/lib/astronave/) e [`games/src/routes/astronave/`](../../src/routes/astronave/) — estado corrente em [`games/CLAUDE.md`](../../CLAUDE.md)
 - **Antecessores:** [PRD 055](055-jogo-cobrinha.md) (molde das abas, do diário e dos visuais) e [PRD 057](057-jogo-comilao.md) (física em passo fixo)
 
 ## Problema / Objetivo

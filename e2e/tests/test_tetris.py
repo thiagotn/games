@@ -9,8 +9,8 @@ daqui. A peça em jogo (`data-piece-*`) e o tamanho da casa (`data-cell`)
 também, para os testes dos gestos: no celular não há botões, um dedo na arena
 joga e, no 3D, dois dedos giram a câmera.
 
-    cd games && npm run build && npx vite preview --port 4173
-    cd football-e2e && pytest tests/test_tetris.py
+    npm run build && npx vite preview --port 4173
+    pytest e2e/tests/test_tetris.py
 """
 
 import os

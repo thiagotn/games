@@ -8,8 +8,8 @@ Mesmo molde do `test_paciencia.py`: roda em `GAMES_BASE_URL` (padrão: o build d
 As regras (crescer, morrer, pontuar) são cobertas pelo vitest do engine; aqui
 testamos a casca: abas, entrada do jogador, fim de partida, persistência e PWA.
 
-    cd games && npm run build && npx vite preview --port 4173
-    cd football-e2e && pytest tests/test_cobrinha.py
+    npm run build && npx vite preview --port 4173
+    pytest e2e/tests/test_cobrinha.py
 """
 
 import json

@@ -6,8 +6,8 @@ expõe a posição certa em `data-piece="linha-coluna"` e se já encaixou em
 `data-placed`; o tabuleiro é `[data-board]` (cena de 400×300 unidades), então o
 teste calcula o centro de cada vaga e arrasta a peça até lá com o mouse.
 
-    cd games && npm run build && npx vite preview --port 4173
-    cd football-e2e && pytest tests/test_quebra_cuca.py
+    npm run build && npx vite preview --port 4173
+    pytest e2e/tests/test_quebra_cuca.py
 """
 
 import json

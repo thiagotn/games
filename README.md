@@ -9,8 +9,8 @@ Jogos casuais em PWA — estáticos, offline, instaláveis um a um.
 | Tetris 3D | `/tetris/` |
 
 Detalhes de arquitetura em [`CLAUDE.md`](CLAUDE.md); produto nos PRDs
-[053](../docs/prd/053-jogo-enche-ai.md) (o app e o Enche Aí!) e
-[054](../docs/prd/054-migracao-paciencia-tetris-games.md) (a vinda da Paciência
+[053](docs/prd/053-jogo-enche-ai.md) (o app e o Enche Aí!) e
+[054](docs/prd/054-migracao-paciencia-tetris-games.md) (a vinda da Paciência
 e do Tetris, que moravam no rachao.app).
 
 ```bash
@@ -26,7 +26,7 @@ Criar um projeto Pages ligado a este repositório com:
 | Campo | Valor |
 |-------|-------|
 | Production branch | `main` |
-| Root directory | `games` |
+| Root directory | `/` (raiz do repositório) |
 | Build command | `npm ci && npm run build` |
 | Build output directory | `build` |
 | Variável de ambiente | `NODE_VERSION=24` |

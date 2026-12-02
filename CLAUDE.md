@@ -1,12 +1,13 @@
-# games/ — Estado atual
+# games — Estado atual
 
-> App dos jogos publicados em **games.thiagotn.com** (separado do rachao.app).
-> Padrões gerais (i18n, Svelte 5, mobile-first) estão no `CLAUDE.md` da raiz.
+> App dos jogos publicados em **games.thiagotn.com**. Nasceu na pasta `games/` do monorepo
+> do rachao.app (`thiagotn/football-manager`) e ganhou repositório próprio em 2026-12 — os PRDs
+> em `docs/prd/` ainda citam os caminhos daquela época (`games/…`, `football-e2e/tests/…`).
 > Atualizar este arquivo ao criar rota, jogo ou componente.
 
 ## Stack
 
-- SvelteKit 2 + Svelte 5 + TypeScript + Tailwind 3 (mesmas versões do `football-frontend`)
+- SvelteKit 2 + Svelte 5 + TypeScript + Tailwind 3 (mesmas versões do `football-frontend` do rachao.app)
 - `@sveltejs/adapter-static` → `build/` 100% estático, tudo pré-renderizado (`trailingSlash: 'always'`)
 - Service worker **nativo do SvelteKit** (`src/service-worker.ts`, `$service-worker`): precache do build + cache-first → offline após a 1ª visita.
   Os arquivos de config do Pages (`_headers`, `_redirects`, `_routes.json`) moram em `static/` mas o Pages **não os serve** (404), então ficam fora do precache;
@@ -208,13 +209,32 @@ npm run icons     # regera PNGs de scripts/icons/*.svg (precisa de Playwright)
 npm run twemoji   # copia os desenhos Twemoji usados (Bê-á-Bá, Quebra-Cuca) para static/<jogo>/img/
 ```
 
-E2E: `football-e2e/tests/test_{astronave,be_a_ba,cobrinha,comilao,enche_ai,paciencia,quebra_cuca,sudoku,tetris}.py` (usam `GAMES_BASE_URL`, padrão `http://localhost:4173` do `vite preview`; são pulados se o app não estiver no ar). CI: `.github/workflows/games.yml`.
+E2E (Playwright + pytest, Python): `e2e/tests/test_{astronave,be_a_ba,cobrinha,comilao,enche_ai,paciencia,quebra_cuca,sudoku,tetris}.py` (usam `GAMES_BASE_URL`, padrão `http://localhost:4173` do `vite preview`; são pulados se o app não estiver no ar). CI: `.github/workflows/ci.yml` (roda `e2e/tests` inteiro — teste novo entra sozinho).
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r e2e/requirements.txt && .venv/bin/playwright install chromium
+npm run build && npx vite preview --port 4173 --strictPort &
+.venv/bin/pytest e2e/tests -q
+```
+
+PRDs dos jogos: `docs/prd/` (índice em `docs/prd/INDEX.md`).
 
 ## Novo jogo — checklist
 
 1. `src/lib/<jogo>/` com `engine.ts` puro + testes, `storage.ts` (chave `games_<jogo>`)
 2. `src/routes/<jogo>/+page.svelte` + `+page.ts` (só `ssr = false`; `prerender` vem do layout — sem pré-render não há `index.html`, manifesto nem offline)
 3. `static/<jogo>/manifest.webmanifest` + `scripts/icons/<jogo>{,-maskable}.svg` + `npm run icons`
-   (o Playwright de Node não está instalado aqui: na prática os PNGs saem de um script equivalente com o Playwright de Python do `football-e2e`)
+   (o Playwright de Node não está instalado aqui: na prática os PNGs saem de um script equivalente com o Playwright de Python do `.venv` dos E2E)
 4. Entrada em `src/lib/games.ts` e `CardArt.svelte` do jogo (o hub e o fallback offline do service worker se viram sozinhos)
-5. Chaves i18n nos 3 idiomas e teste E2E em `football-e2e/tests/test_<jogo>.py` (fixar `games_locale`)
+5. Chaves i18n nos 3 idiomas e teste E2E em `e2e/tests/test_<jogo>.py` (fixar `games_locale`)
+
+## Padrões gerais
+
+- **Commits**: nunca commitar/pushar automaticamente. Implementar, informar e aguardar validação. Mensagens em inglês.
+- **Mobile-first**: os jogos são jogados no celular; toda tela precisa funcionar em 360 px de largura e por toque.
+- **i18n**: todo texto visível é uma chave nos 3 arquivos (`messages/pt-BR.json`, `en.json`, `es.json`) usada com `$t('chave')` — nunca string literal no template. Prefixo da chave = jogo (`astronave.*`, `sudoku.*`…).
+- **Svelte 5**: `$effect` quando a lógica depende de estado (ex.: `screen === 'game'`); `onMount` só para o que roda uma vez ao montar um componente dedicado.
+- **Confirmações destrutivas** (zerar estatísticas etc.): `ConfirmDialog` de `src/lib/components/`, nunca `window.confirm()`.
+- **Rotas**: em minúsculas com hífen (`/be-a-ba/`); chave de `localStorage` e arquivo de teste com underscore (`games_be_a_ba`, `test_be_a_ba.py`).
+- **GitHub Actions**: usar versões das actions que rodam em Node 24 (`checkout@v6`, `setup-node@v6`, `setup-python@v6`).
+- **PRDs**: `docs/prd/NNN-nome.md`, numeração contínua com a do monorepo até o 060; o próximo é o 061. Atualizar `docs/prd/INDEX.md`.
